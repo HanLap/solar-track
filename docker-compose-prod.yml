@@ -56,7 +56,7 @@ services:
         max-file: "3"
 
   timescaledb:
-    image: timescale/timescaledb-ha:pg17
+    image: timescale/timescaledb-ha:pg17.12-ts2.32.3
     restart: unless-stopped
     ports:
       - '5432:5432'

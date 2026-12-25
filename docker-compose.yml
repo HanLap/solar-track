@@ -49,7 +49,7 @@ services:
       - services
 
   timescaledb:
-    image: timescale/timescaledb-ha:pg17
+    image: timescale/timescaledb-ha:pg17.12-ts2.32.3
     ports:
       - '5432:5432'
     environment:
