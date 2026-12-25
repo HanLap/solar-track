@@ -2,3 +2,8 @@ packages:
   - frontend
   - update-scheduler
   - solarmax-mock
+
+allowBuilds:
+  better-sqlite3: false
+  esbuild: true
+  svelte-preprocess: true

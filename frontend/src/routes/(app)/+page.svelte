@@ -38,7 +38,11 @@
 	{:else}
 		{@const data = query.current}
 		<div class="h-16">
-			<CurrentLoad currentLoad={data.currentLoad} ivmax={data.overview.ivmax} />
+			<CurrentLoad
+				currentLoad={data.currentLoad}
+				ivmax={data.overview.ivmax}
+				produced={data.overview.produced}
+			/>
 		</div>
 
 		<div class="relative flex justify-center lg:flex-1">

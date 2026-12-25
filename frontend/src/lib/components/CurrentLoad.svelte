@@ -5,9 +5,10 @@
 	interface Props {
 		ivmax: number;
 		currentLoad: number;
+		produced: number;
 	}
 
-	let { currentLoad, ivmax }: Props = $props();
+	let { currentLoad, ivmax, produced }: Props = $props();
 
 	let roundedLoad = $derived((Math.round(currentLoad * 10) / 10).toFixed(1));
 </script>
@@ -23,5 +24,6 @@
 			</div>
 		</div>
 		<Progress value={currentLoad} max={ivmax} />
+		<div class="flex justify-center pt-4">Produziert: {produced} kWh</div>
 	</div>
 </div>

@@ -25,11 +25,14 @@ export default abstract class DataService {
 
 		const ivmax = Math.ceil(inverters.reduce((acc, i) => acc + i.ivmax, 0) / 1000) * 1000 - 2000;
 
+		const produced = await this.getDayProduced(date);
+
 		return {
 			inverters,
 			ivmax,
 			day: date.toString(),
-			lines: await Promise.all(lines)
+			lines: await Promise.all(lines),
+			produced
 		};
 	}
 
@@ -65,6 +68,28 @@ export default abstract class DataService {
 			.execute();
 
 		return { name: 'Gesamt', data };
+	}
+
+	static async getDayProduced(date: CalendarDate) {
+		const results = await db
+			.select({
+				produced: sql<number>`
+					last(${measurementTable.kt0}, ${measurementTable.createdAt}) - 
+					first (${measurementTable.kt0}, ${measurementTable.createdAt})`,
+				inverter: inverterTable.id
+			})
+			.from(measurementTable)
+			.innerJoin(inverterTable, eq(inverterTable.id, measurementTable.inverterId))
+			.where(
+				and(
+					eq(inverterTable.plantId, 1),
+					between(measurementTable.createdAt, date.toString(), date.add({ days: 1 }).toString())
+				)
+			)
+			.groupBy(sql`${inverterTable.id}`)
+			.execute();
+
+		return results.map((r) => r.produced).reduce((acc, n) => acc + n);
 	}
 
 	static async getLoad(plantId: number) {
