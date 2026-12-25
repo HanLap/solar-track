@@ -25,7 +25,7 @@
 	});
 </script>
 
-<div class="flex h-full flex-1 flex-col gap-8 px-4 py-8 lg:px-20">
+<div class="flex h-full flex-1 flex-col gap-8 px-2 py-8 md:px-4 lg:px-20">
 	{#if query.error}
 		<div class="flex flex-1 flex-col items-center justify-start gap-8">
 			<div class="text-red-500">Error loading data</div>

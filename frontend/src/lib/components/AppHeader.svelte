@@ -18,24 +18,21 @@
 	}
 </script>
 
-<header class="flex items-stretch justify-between border-b px-8 py-4">
+<header
+	class="flex flex-col items-stretch justify-between gap-2 border-b px-2 py-4 sm:flex-row md:px-8"
+>
 	<div class="content-center">
 		<a href="/" data-sveltekit-preload-data="false">
 			<h1 class="text-2xl">Solaranlage</h1>
 		</a>
 	</div>
 	{#if page.url.pathname === resolve('/')}
-		<div
-			class="flex flex-1 justify-center gap-4"
-			transition:fade={{ duration: 300, easing: cubicInOut }}
-		>
+		<div class="flex flex-1 gap-4 sm:justify-center" transition:fade={{ duration: 300, easing: cubicInOut }}>
 			<Button href=".">Heute</Button>
 
 			<DatePicker value={date} onValueChange={handleDateChange} />
 		</div>
 	{/if}
 
-	<div class="flex w-40 justify-end">
-		<Button href="/export" variant="outline">Daten Exportieren</Button>
-	</div>
+	<Button href="/export" variant="outline" class="w-40">Daten Exportieren</Button>
 </header>
