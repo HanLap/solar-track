@@ -71,25 +71,30 @@ export default abstract class DataService {
 	}
 
 	static async getDayProduced(date: CalendarDate) {
-		const results = await db
-			.select({
-				produced: sql<number>`
+		try {
+			const results = await db
+				.select({
+					produced: sql<number>`
 					last(${measurementTable.kt0}, ${measurementTable.createdAt}) - 
 					first (${measurementTable.kt0}, ${measurementTable.createdAt})`,
-				inverter: inverterTable.id
-			})
-			.from(measurementTable)
-			.innerJoin(inverterTable, eq(inverterTable.id, measurementTable.inverterId))
-			.where(
-				and(
-					eq(inverterTable.plantId, 1),
-					between(measurementTable.createdAt, date.toString(), date.add({ days: 1 }).toString())
+					inverter: inverterTable.id
+				})
+				.from(measurementTable)
+				.innerJoin(inverterTable, eq(inverterTable.id, measurementTable.inverterId))
+				.where(
+					and(
+						eq(inverterTable.plantId, 1),
+						between(measurementTable.createdAt, date.toString(), date.add({ days: 1 }).toString())
+					)
 				)
-			)
-			.groupBy(sql`${inverterTable.id}`)
-			.execute();
+				.groupBy(sql`${inverterTable.id}`)
+				.execute();
 
-		return results.map((r) => r.produced).reduce((acc, n) => acc + n);
+			return results.map((r) => r.produced).reduce((acc, n) => acc + n);
+		} catch (e) {
+			console.error('could not calculate day produces', e);
+			return 0;
+		}
 	}
 
 	static async getLoad(plantId: number) {
